@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
       assert.equal(await page.locator('.project-card').count(), 3);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'homepage overflow at '+width);
       assert.ok(await page.locator('img').evaluateAll(images=>images.every(image=>image.complete && image.naturalWidth>0)), 'loaded photos and previews');
-      assert.equal(await page.locator('.carbon-card .project-title-link').getAttribute('href'), 'https://zyfififi.github.io/Where-Carbon-Begins/');
+      assert.equal(await page.locator('.carbon-card .project-title-link').getAttribute('href'), '/Where-Carbon-Begins/');
       assert.equal(await page.locator('.compact-card .project-title-link').first().getAttribute('href'), 'projects/zhiyin/');
       assert.equal(await page.locator('.compact-card .project-title-link').last().getAttribute('href'), 'https://ocnwmnyu8yxt.feishu.cn/wiki/XXxkwMtmIiRKx0k5O03cD18zn7c');
       assert.equal(await page.locator('.project-actions .github-link').count(),3);
